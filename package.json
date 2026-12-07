@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "npm --prefix client run dev",
     "start": "node server.js",
+    "build": "npm --prefix client run build",
     "seed:admin": "node server/seedAdmin.js",
     "seed:portfolio": "node server/seedPortfolio.js"
   },

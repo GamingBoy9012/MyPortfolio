@@ -5,6 +5,7 @@ const projectRoutes = require('./routes/project');
 const educationRoutes = require('./routes/education');
 const userRoutes = require('./routes/user');
 const authRoutes = require('./routes/auth');
+const path = require('path');
 
 const app = express();
 
@@ -16,9 +17,27 @@ app.use('/api/qualifications', educationRoutes);
 app.use('/api/users', userRoutes);
 app.use('/auth', authRoutes);
 
-app.get('/', (req, res) => {
-    res.json({ message: 'Welcome to My Portfolio application.' });
-});
+if (process.env.NODE_ENV === 'production') {
+    const clientPath = path.join(__dirname, '..', 'client', 'dist');
+
+    app.use(express.static(clientPath));
+
+    app.use((req, res, next) => {
+        if (
+            req.method !== 'GET' ||
+            req.path.startsWith('/api') ||
+            req.path.startsWith('/auth')
+        ) {
+            return next();
+        }
+
+        res.sendFile(path.join(clientPath, 'index.html'));
+    });
+} else {
+    app.get('/', (req, res) => {
+        res.json({ message: 'Welcome to My Portfolio application.' });
+    });
+}
 
 app.use((error, req, res, next) => {
     if (error.name === 'UnauthorizedError') {

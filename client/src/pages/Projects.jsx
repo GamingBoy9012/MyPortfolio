@@ -134,7 +134,8 @@ function Projects() {
             <div className="projects">
                 {projects.map((project) => (
                     <article className="project-card" key={project._id}>
-                        {projectImages[project.title] && <img src={projectImages[project.title]} alt={project.title} />}
+                        {projectImages[project.title] && (
+                            <img src={projectImages[project.title]} alt={project.title} loading="lazy" decoding="async"/>)}
                         <h2>{project.title}</h2>
                         <p>{project.description}</p>
                         {project.firstname && <p><strong>Created by:</strong> {project.firstname} {project.lastname}</p>}
