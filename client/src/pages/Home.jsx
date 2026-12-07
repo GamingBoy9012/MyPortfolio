@@ -6,7 +6,7 @@ function Home() {
       <h1>Welcome to My Portfolio</h1>
 
       <h2>Software Engineering Technology - AI Student</h2>
-
+      <p>Welcome to my updated portfolio website!</p>
       <p>
         Welcome to my personal portfolio. This website showcases my
         education, projects, technical skills, and services.
